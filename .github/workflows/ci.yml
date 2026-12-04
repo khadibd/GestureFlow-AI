@@ -1,0 +1,89 @@
+name: GestureFlow AI - Continuous Integration
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docker-validation:
+    name: Docker AI Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      # 1. Retrieve repository source code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Initialize Docker Buildx
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # 3. Validate Dockerfile
+      - name: Validate Dockerfile
+        run: docker buildx build --check .
+
+      # 4. Build hardened Docker image
+      - name: Build Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          load: true
+          platforms: linux/amd64
+          tags: gestureflow-ai:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # 5. Verify Python dependencies
+      - name: Validate Python dependencies
+        run: |
+          docker run --rm gestureflow-ai:ci \
+            python -m pip check
+
+      # 6. Verify non-root execution
+      - name: Verify container user
+        run: |
+          docker run --rm gestureflow-ai:ci \
+            python -c "import os; assert os.getuid() == 10001; print('Non-root execution verified')"
+
+      # 7. Execute automated tests
+      - name: Run automated tests
+        run: docker run --rm gestureflow-ai:ci
+
+      # 8. Validate restricted runtime
+      - name: Run restricted security tests
+        run: |
+          docker run --rm \
+            --read-only \
+            --tmpfs /tmp \
+            --network none \
+            --cap-drop ALL \
+            --security-opt no-new-privileges=true \
+            gestureflow-ai:ci
+
+      # 9. Display image information
+      - name: Docker image report
+        run: |
+          docker images gestureflow-ai:ci
+          docker history gestureflow-ai:ci
+
+      # 10. Generate workflow summary
+      - name: Generate CI summary
+        if: success()
+        run: |
+          echo "## GestureFlow AI - Validation Report" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Docker image built successfully" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Python dependencies validated" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Non-root execution verified" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Automated tests passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Offline restricted execution passed" >> "$GITHUB_STEP_SUMMARY"

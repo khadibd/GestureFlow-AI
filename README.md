@@ -1,0 +1,240 @@
+# GestureFlow AI — Real-Time Gesture-Controlled Computer
+
+A real-time computer vision desktop application that enables touchless human-computer interaction through natural hand gestures.
+
+**Python | OpenCV | MediaPipe | NumPy | CustomTkinter | PyAutoGUI**
+
+## Project Overview
+
+GestureFlow AI transforms webcam-based hand tracking into an interactive computer control system. It allows users to control mouse movement, perform clicks, drag objects, scroll through documents and execute keyboard shortcuts without physically touching a mouse or keyboard.
+
+The project combines computer vision, geometric feature extraction, adaptive filtering, temporal gesture stabilization and desktop software engineering.
+
+## Key Features
+
+- Real-time detection of 21 hand landmarks.
+- Gesture-controlled cursor movement.
+- Pinch-based clicking and dragging.
+- Two-finger vertical scrolling.
+- Gesture-based keyboard shortcuts.
+- Joint-angle-based finger recognition.
+- Adaptive cursor smoothing.
+- Temporal gesture stabilization.
+- Pinch detection with hysteresis.
+- Gesture-based pause and resume.
+- Emergency fail-safe mechanism.
+- Interactive desktop dashboard.
+- Adjustable scrolling speed and cursor responsiveness.
+- Real-time performance monitoring.
+- CSV benchmark export.
+- Automated unit tests.
+
+## Supported Gestures
+
+| Gesture | Action |
+|---|---|
+| Index finger extended | Move cursor |
+| Thumb-index pinch | Click and drag |
+| Index and middle fingers | Scroll |
+| Index, middle and ring fingers | Copy |
+| Four fingers extended | Paste |
+| Index and pinky fingers | Undo |
+| Middle and ring fingers | Switch window |
+| Closed fist held | Pause or resume |
+
+## System Architecture
+
+The application follows a modular architecture that separates computer vision, gesture interpretation, temporal filtering, session management, operating system control and graphical interface components.
+
+Webcam → Hand Landmark Detection → Gesture Recognition → Temporal Stabilization → Session Management → Mouse and Keyboard Actions
+
+The desktop dashboard communicates with a reusable vision engine and provides live monitoring, configuration and performance statistics.
+
+
+```mermaid
+flowchart TD
+
+    A[Webcam Input] --> B[MediaPipe Hand Landmarker]
+
+    B --> C[21 Hand Landmarks]
+
+    C --> D[Geometric Feature Extraction]
+
+    D --> E[Gesture Recognition]
+
+    E --> F[Temporal Stabilization]
+
+    F --> G[Session Controller]
+
+    G --> H{Control Enabled?}
+
+    H -->|Yes| I[Cursor Controller]
+
+    H -->|Yes| J[Keyboard Controller]
+
+    H -->|No| K[Monitoring Only]
+
+    I --> L[Adaptive Cursor Filtering]
+
+    L --> M[Operating System]
+
+    J --> M
+
+    B --> N[Performance Monitor]
+
+    E --> N
+
+    N --> O[Benchmark CSV]
+
+    P[CustomTkinter Dashboard] <--> Q[Vision Engine]
+
+    Q --> B
+
+    Q --> G
+
+    Q --> N
+```
+
+
+## Technical Implementation
+
+### Hand Landmark Detection
+
+MediaPipe Hand Landmarker Tasks API extracts 21 hand landmarks from webcam frames in real time.
+
+### Gesture Recognition
+
+Finger states are classified using geometric relationships and joint angles. Pinch gestures are detected using normalized fingertip distances and hysteresis thresholds.
+
+### Adaptive Cursor Filtering
+
+The cursor smoothing factor changes dynamically according to the distance between the current cursor position and the target position, balancing responsiveness and precision.
+
+### Temporal Stabilization
+
+Consecutive-frame confirmation reduces gesture classification fluctuations and accidental mode transitions.
+
+### Performance Monitoring
+
+The benchmarking module records:
+
+- Frame processing time.
+- Camera capture time.
+- Hand detection time.
+- Gesture recognition time.
+- Average FPS.
+- P95 processing latency.
+- Process CPU utilization.
+- Memory consumption.
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/khadibd/GestureFlow-AI.git
+cd GestureFlow-AI
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Ensure that the MediaPipe `hand_landmarker.task` model is available in the project root.
+
+Run the application:
+
+```bash
+python main.py
+```
+
+## Usage
+
+1. Start the application.
+2. Select Start Camera.
+3. Enable computer control using Resume Control.
+4. Perform supported hand gestures.
+5. Adjust cursor responsiveness and scrolling speed using the dashboard.
+6. Pause or stop the camera when necessary.
+
+Move the physical mouse to a screen corner to activate the PyAutoGUI emergency fail-safe.
+
+## Performance Evaluation
+
+Benchmark results will be documented using measurements collected from the application.
+
+| Metric | Measured result |
+|---|---|
+| Average FPS | Pending measurement |
+| Average processing latency | Pending measurement |
+| P95 processing latency | Pending measurement |
+| Gesture recognition accuracy | Pending measurement |
+| Average CPU utilization | Pending measurement |
+| Peak memory consumption | Pending measurement |
+
+Results depend on hardware, camera configuration, lighting and test conditions.
+
+## Automated Testing
+
+Install development dependencies:
+
+```bash
+pip install -r requirements-dev.txt
+```
+
+Run the test suite:
+
+```bash
+python -m pytest tests/ -v
+```
+
+## Limitations
+
+- Recognition performance depends on lighting and hand visibility.
+- Extreme out-of-plane hand rotations may reduce recognition accuracy.
+- The current gesture classifier uses geometric rules rather than a separately trained gesture classification model.
+- The application is primarily designed for Windows and primary-screen interaction.
+- Software processing latency does not represent complete physical gesture-to-screen latency.
+
+## Future Improvements
+
+- Three-dimensional gesture feature extraction.
+- Trainable custom gesture recognition.
+- Multithreaded video processing.
+- User-specific gesture calibration.
+- Persistent configuration profiles.
+- Multi-monitor support.
+- Accessibility-focused interaction features.
+
+## Application Areas
+
+- Touchless human-computer interaction.
+- Contactless industrial interfaces.
+- Smart presentation control.
+- Human-machine interfaces.
+- Computer vision research and prototyping.
+- Accessibility-oriented interaction research.
+
+## License
+
+See the LICENSE file for project licensing information.
+
+## Author
+
+Khadija Bouadi — Mechatronics Engineer | Artificial Intelligence & Computer Vision
+
+Developed as an end-to-end computer vision and software engineering portfolio project.

@@ -1,0 +1,39 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# IDE configuration
+.idea/
+.vscode/
+
+# Version control
+.git/
+
+# PyInstaller artifacts
+build/
+dist/
+*.spec
+
+# Testing artifacts
+.coverage
+htmlcov/
+
+# Logs
+*.log
+logs/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
