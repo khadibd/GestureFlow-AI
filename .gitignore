@@ -13,6 +13,12 @@ venv/
 env/
 ENV/
 
+# Security virtual environment
+.venv-security/
+
+# Generated Docker image archive
+security/gestureflow-image.tar
+
 # IDE configuration
 .idea/
 .vscode/
