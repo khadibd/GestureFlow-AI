@@ -1,5 +1,13 @@
 # GestureFlow AI — Real-Time Gesture-Controlled Computer
 
+[![CI](https://github.com/khadibd/GestureFlow-AI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/khadibd/GestureFlow-AI/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED?logo=docker&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-18%20Passed-brightgreen)
+![Platform](https://img.shields.io/badge/Platform-Windows-0078D4)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-1.3.0-00897B)
+![Version](https://img.shields.io/badge/Version-1.0.0-blue)
+
 A real-time computer vision desktop application that enables touchless human-computer interaction through natural hand gestures.
 
 **Python | OpenCV | MediaPipe | NumPy | CustomTkinter | PyAutoGUI**
@@ -27,7 +35,7 @@ The project combines computer vision, geometric feature extraction, adaptive fil
 - Adjustable scrolling speed and cursor responsiveness.
 - Real-time performance monitoring.
 - CSV benchmark export.
-- Automated unit tests.
+- Automated unit and integration tests.
 
 ## Supported Gestures
 
@@ -154,6 +162,8 @@ Install the dependencies:
 pip install -r requirements.txt
 ```
 
+
+
 Ensure that the MediaPipe `hand_landmarker.task` model is available in the project root.
 
 Run the application:
@@ -202,6 +212,74 @@ Run the test suite:
 python -m pytest tests/ -v
 ```
 
+## Docker & Continuous Integration
+
+GestureFlow AI provides a containerized, headless computer vision environment for reproducible testing and automated validation.
+
+### Build the Docker image
+
+```bash
+docker build -t gestureflow-ai:1.0.0 .
+```
+
+### Run automated tests
+
+```bash
+docker run --rm gestureflow-ai:1.0.0
+```
+
+### Run inference integration tests
+
+```bash
+docker run --rm gestureflow-ai:1.0.0 python -m pytest tests/test_inference.py -v -p no:cacheprovider
+```
+
+### Run the container with security restrictions
+
+```bash
+docker run --rm \
+  --read-only \
+  --tmpfs /tmp \
+  --network none \
+  --cap-drop ALL \
+  --security-opt no-new-privileges=true \
+  gestureflow-ai:1.0.0
+```
+
+### Container security
+
+- Non-root execution using UID 10001
+- Digest-pinned Python base image
+- Version-locked Python dependencies
+- Read-only filesystem compatibility
+- Offline inference validation
+- Linux capability restrictions
+- Automated dependency consistency checks
+
+### Continuous Integration
+
+GitHub Actions automatically validates the Docker configuration, builds the container, checks dependencies, executes automated tests and verifies restricted container execution.
+
+### Scope and limitations
+
+The Docker environment supports headless testing and AI inference validation. The interactive desktop application, webcam integration and operating-system mouse and keyboard control run natively on Windows.
+
+## Continuous Integration Architecture
+
+```mermaid
+flowchart TD
+    A[Local Development - PyCharm] --> B[Git Commit]
+    B --> C[GitHub Repository]
+    C --> D[GitHub Actions]
+    D --> E[Dockerfile Validation]
+    E --> F[Build Docker Image]
+    F --> G[Dependency Validation]
+    G --> H[Non-root Verification]
+    H --> I[Unit and Integration Tests]
+    I --> J[Restricted Security Tests]
+    J --> K[CI Validation Report]
+```
+
 ## Limitations
 
 - Recognition performance depends on lighting and hand visibility.
@@ -229,12 +307,22 @@ python -m pytest tests/ -v
 - Computer vision research and prototyping.
 - Accessibility-oriented interaction research.
 
-## License
+## *License*
 
-See the LICENSE file for project licensing information.
+Project licensing and third-party model redistribution
+terms are currently under review.
 
-## Author
+No additional permissions to use, modify or redistribute
+the original project code are granted at this stage.
+Third-party components remain subject to their respective licenses.
+## 👩‍💻 Author
 
-Khadija Bouadi — Mechatronics Engineer | Artificial Intelligence & Computer Vision
+Eng. Khadija Bouadi
 
-Developed as an end-to-end computer vision and software engineering portfolio project.
+## 📧 Contact
+
+For any queries, reach out to:
+
+GitHub: @khadibd
+
+Email: khadibd00@gmail.com
