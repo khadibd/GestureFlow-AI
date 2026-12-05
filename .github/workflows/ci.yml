@@ -45,10 +45,10 @@ jobs:
           cache-to: type=gha,mode=max
 
       # 5. Verify Python dependencies
-      - name: Validate Python dependencies
+      - name: Validate hardened Python runtime
         run: |
           docker run --rm gestureflow-ai:ci \
-            python -m pip check
+            python -c "import importlib.util; assert importlib.util.find_spec('pip') is None; assert importlib.util.find_spec('ensurepip') is None; print('Hardened runtime validated')"
 
       # 6. Verify non-root execution
       - name: Verify container user

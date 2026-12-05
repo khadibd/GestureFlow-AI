@@ -17,7 +17,13 @@ ENV/
 .venv-security/
 
 # Generated Docker image archive
-security/gestureflow-image.tar
+security/*.tar
+
+Dockerfile.backup
+Dockerfile.security
+Dockerfile.python-security
+Dockerfile.runtime-security
+Dockerfile.multistage
 
 # IDE configuration
 .idea/

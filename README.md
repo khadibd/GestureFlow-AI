@@ -288,6 +288,40 @@ flowchart TD
 - The application is primarily designed for Windows and primary-screen interaction.
 - Software processing latency does not represent complete physical gesture-to-screen latency.
 
+## Security & DevSecOps
+
+GestureFlow AI implements a hardened, multi-stage Docker architecture for reproducible headless computer vision inference and automated testing.
+
+### Security Features
+
+- Independent builder and runtime stages
+- Digest-pinned base images
+- Locked Python dependencies
+- Non-root container execution
+- Read-only filesystem compatibility
+- Restricted offline execution
+- Linux capability restrictions
+- Removal of pip and ensurepip from the runtime
+- Trivy vulnerability assessment
+- CycloneDX 1.7 Software Bill of Materials
+- Automated GitHub Actions validation
+
+### Security Engineering Results
+
+| Metric | Result |
+|---|---:|
+| Automated regression tests | 18/18 passed |
+| Restricted execution tests | 18/18 passed |
+| Multi-stage Docker disk usage | 1.36 GB |
+| Docker content size | 325 MB |
+| SBOM components | 166 |
+| Previous validated security findings reduction | 14.33% |
+| Previous validated Python findings reduction | 100% |
+
+Security findings are documented transparently. Remaining operating system vulnerabilities are subject to ongoing monitoring and remediation when compatible fixes become available.
+
+The Docker environment supports headless inference and testing. Desktop gesture control runs natively on Windows.
+
 ## Future Improvements
 
 - Three-dimensional gesture feature extraction.
