@@ -1,5 +1,7 @@
 
 
+
+
 # GestureFlow AI - Real-Time Gesture-Controlled Computer
 
 [![CI](https://github.com/khadibd/GestureFlow-AI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/khadibd/GestureFlow-AI/actions/workflows/ci.yml)
@@ -20,11 +22,6 @@ A real-time computer vision desktop application that enables touchless human-com
 GestureFlow AI transforms webcam-based hand tracking into an interactive computer control system. It allows users to control mouse movement, perform clicks, drag objects, scroll through documents and execute keyboard shortcuts without physically touching a mouse or keyboard.
 
 The project combines computer vision, geometric feature extraction, adaptive filtering, temporal gesture stabilization and desktop software engineering.
-
-
-
-Uploading 1204(8).mp4…
-
 
 ## Key Features
 
