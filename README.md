@@ -1,4 +1,4 @@
-# GestureFlow AI — Real-Time Gesture-Controlled Computer
+# GestureFlow AI - Real-Time Gesture-Controlled Computer
 
 [![CI](https://github.com/khadibd/GestureFlow-AI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/khadibd/GestureFlow-AI/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
