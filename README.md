@@ -19,6 +19,9 @@ GestureFlow AI transforms webcam-based hand tracking into an interactive compute
 
 The project combines computer vision, geometric feature extraction, adaptive filtering, temporal gesture stabilization and desktop software engineering.
 
+
+
+
 ## Key Features
 
 - Real-time detection of 21 hand landmarks.
@@ -342,17 +345,6 @@ The Docker environment supports headless inference and testing. Desktop gesture 
 - Computer vision research and prototyping.
 - Accessibility-oriented interaction research.
 
-## *License*
-
-## License
-
-The original GestureFlow AI source code is licensed under the
-MIT License. See the [LICENSE](LICENSE) file for details.
-
-Third-party libraries and pre-trained models are subject
-to their respective licenses and distribution terms.
-
-Copyright (c) 2026 Khadija Bouadi.
 
 ## 👩‍💻 Author
 
