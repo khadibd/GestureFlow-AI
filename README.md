@@ -7,6 +7,7 @@
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D4)
 ![MediaPipe](https://img.shields.io/badge/MediaPipe-1.3.0-00897B)
 ![Version](https://img.shields.io/badge/Version-1.0.0-blue)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A real-time computer vision desktop application that enables touchless human-computer interaction through natural hand gestures.
 
@@ -343,12 +344,16 @@ The Docker environment supports headless inference and testing. Desktop gesture 
 
 ## *License*
 
-Project licensing and third-party model redistribution
-terms are currently under review.
+## License
 
-No additional permissions to use, modify or redistribute
-the original project code are granted at this stage.
-Third-party components remain subject to their respective licenses.
+The original GestureFlow AI source code is licensed under the
+MIT License. See the [LICENSE](LICENSE) file for details.
+
+Third-party libraries and pre-trained models are subject
+to their respective licenses and distribution terms.
+
+Copyright (c) 2026 Khadija Bouadi.
+
 ## 👩‍💻 Author
 
 Eng. Khadija Bouadi
